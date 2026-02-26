@@ -16,7 +16,6 @@
       --warn:#f59e0b;
       --bad:#ef4444;
 
-      /* iPhoneで“遊べる大きさ” */
       --tap: 44px;
       --r: 18px;
       --gap: 12px;
@@ -102,13 +101,8 @@
     }
 
     /* ===== Map ===== */
-    .mapWrap{
-      display:flex; flex-direction:column; gap: 10px;
-      height:100%;
-    }
-    .hud{
-      display:flex; flex-wrap:wrap; gap: 8px; align-items:center;
-    }
+    .mapWrap{ display:flex; flex-direction:column; gap: 10px; height:100%; }
+    .hud{ display:flex; flex-wrap:wrap; gap: 8px; align-items:center; }
     .hud .pill b{ color:#111827; }
     .btnRow{ display:flex; gap: 8px; flex-wrap:wrap; }
     button, select, input{
@@ -173,9 +167,7 @@
       outline: 3px solid rgba(34,197,94,.60);
       box-shadow: 0 14px 22px rgba(34,197,94,.14);
     }
-    .node.revisit{
-      outline: 3px solid rgba(245,158,11,.55);
-    }
+    .node.revisit{ outline: 3px solid rgba(245,158,11,.55); }
     .node .cost{
       margin-top: 6px;
       font-size: 11px;
@@ -187,14 +179,8 @@
     }
 
     /* ===== Right panel ===== */
-    .right{
-      display:flex; flex-direction:column; gap: 10px; height:100%;
-      min-height: 520px;
-    }
-    .tasks{
-      flex: 1; min-height:0;
-      display:flex; flex-direction:column; gap: 8px;
-    }
+    .right{ display:flex; flex-direction:column; gap: 10px; height:100%; min-height: 520px; }
+    .tasks{ flex: 1; min-height:0; display:flex; flex-direction:column; gap: 8px; }
     .taskBox{
       background: rgba(255,255,255,.88);
       border-radius: 18px;
@@ -219,17 +205,8 @@
       box-shadow: inset 0 0 0 2px rgba(34,197,94,.45);
     }
     .taskBox .tMain{ min-width:0; }
-    .taskBox .tTitle{
-      font-weight: 1000;
-      font-size: 13px;
-      line-height: 1.2;
-      margin-bottom: 3px;
-    }
-    .taskBox .tDesc{
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .taskBox .tTitle{ font-weight: 1000; font-size: 13px; line-height: 1.2; margin-bottom: 3px; }
+    .taskBox .tDesc{ font-size: 12px; color: var(--muted); line-height: 1.35; }
 
     .inv{
       background: rgba(255,255,255,.78);
@@ -237,14 +214,8 @@
       box-shadow: 0 10px 18px rgba(0,0,0,.08);
       padding: 10px;
     }
-    .invRow{
-      display:flex; justify-content:space-between; gap: 8px;
-      font-size: 12px; color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .invItems{
-      display:flex; flex-wrap:wrap; gap: 8px;
-    }
+    .invRow{ display:flex; justify-content:space-between; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .invItems{ display:flex; flex-wrap:wrap; gap: 8px; }
     .chip{
       display:inline-flex; align-items:center; gap: 6px;
       padding: 8px 10px;
@@ -294,13 +265,8 @@
     }
     .modal h2{ margin: 6px 0 8px; font-size: 16px; }
     .modal p{ margin: 6px 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .modal .grid{
-      display:grid; gap: 10px;
-      grid-template-columns: 1fr 1fr;
-    }
-    @media (max-width: 620px){
-      .modal .grid{ grid-template-columns: 1fr; }
-    }
+    .modal .grid{ display:grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 620px){ .modal .grid{ grid-template-columns: 1fr; } }
     .modal .box{
       background: rgba(249,250,251,.95);
       border-radius: 18px;
@@ -332,24 +298,10 @@
     .winMascot{ font-size: 62px; margin: 6px 0 2px; }
     .winTitle{ font-weight: 1000; font-size: 20px; margin: 6px 0 6px; }
     .winText{ color: var(--muted); font-size: 13px; margin: 0 0 10px; line-height: 1.45; }
-    .scoreBig{
-      font-size: 42px;
-      font-weight: 1000;
-      letter-spacing: .02em;
-      margin: 8px 0 6px;
-    }
+    .scoreBig{ font-size: 42px; font-weight: 1000; letter-spacing: .02em; margin: 8px 0 6px; }
     .scoreNote{ font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .miniTable{
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      margin-top: 8px;
-    }
-    .miniTable td{
-      padding: 6px 8px;
-      border-top: 1px solid rgba(229,231,235,.9);
-      text-align:left;
-    }
+    .miniTable{ width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    .miniTable td{ padding: 6px 8px; border-top: 1px solid rgba(229,231,235,.9); text-align:left; }
     .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
   </style>
 </head>
@@ -444,7 +396,7 @@
   const nowMs = ()=>performance.now();
   const round1 = (x)=>Math.round(x*10)/10;
 
-  // ========= Audio (simple) =========
+  // ========= Audio =========
   function beepSuccess(){
     try{
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -500,19 +452,19 @@
         {id:"milk",  name:"ミルク", price:180, emo:"🥛"},
         {id:"bread", name:"パン",   price:160, emo:"🍞"},
         {id:"banana",name:"バナナ", price:140, emo:"🍌"},
-        {id:"ice",   name:"アイス", price:220, emo:"🍨"} // distractor candidate
+        {id:"ice",   name:"アイス", price:220, emo:"🍨"}
       ]
     },
     { id:"pharmacy", name:"薬局", emo:"💊", tag:"くすり", x:58, y:72,
       items:[
         {id:"vitamin", name:"ビタミン", price:300, emo:"💛"},
         {id:"bandage", name:"ばんそうこう", price:220, emo:"🩹"},
-        {id:"receipt", name:"処方せん受け取り", price:0, emo:"🧾"} // task
+        {id:"receipt", name:"処方せん受け取り", price:0, emo:"🧾"}
       ]
     },
     { id:"post", name:"ポスト", emo:"📮", tag:"投函", x:76, y:52,
       items:[
-        {id:"mail", name:"手紙を出す", price:0, emo:"✉️"} // task
+        {id:"mail", name:"手紙を出す", price:0, emo:"✉️"}
       ]
     },
     { id:"bank", name:"ATM", emo:"🏧", tag:"お金", x:50, y:40,
@@ -535,17 +487,16 @@
     { id:"cafe", name:"カフェ", emo:"☕️", tag:"休憩", x:42, y:18,
       items:[
         {id:"coffee", name:"コーヒー", price:260, emo:"☕️"},
-        {id:"cake", name:"ケーキ", price:420, emo:"🍰"} // distractor candidate
+        {id:"cake", name:"ケーキ", price:420, emo:"🍰"}
       ]
     },
     { id:"library", name:"図書館", emo:"📚", tag:"情報", x:86, y:18,
       items:[
-        {id:"checklist", name:"メモ確認（無料）", price:0, emo:"📝"} // checking behavior
+        {id:"checklist", name:"メモ確認（無料）", price:0, emo:"📝"}
       ]
     },
   ];
 
-  // Difficulty templates (MCIスクリーニング寄り：負荷をかけすぎない)
   const DIFFICULTIES = {
     easy: {
       label:"かんたん（練習）",
@@ -559,7 +510,8 @@
         budgetCap: 800,
         forbidItems: ["ice","cake"],
         maxRevisitSameShop: 2,
-        requireOrder: [] // none
+        requireOrder: [],
+        checkLimit: 999
       }
     },
     normal: {
@@ -579,7 +531,7 @@
         requireOrder: [
           { before:"receipt", after:"mail", note:"『処方せん』の後に『手紙』（順序ルール）" }
         ],
-        checkLimit: 2 // 図書館メモ確認の回数上限（目標保持/自己補助の指標）
+        checkLimit: 2
       }
     },
     hard: {
@@ -596,18 +548,19 @@
       rules: {
         budgetCap: 1000,
         forbidItems: ["ice","cake","coffee"],
-        maxRevisitSameShop: 1, // “同じ店に戻らない”寄り
+        maxRevisitSameShop: 1,
         requireOrder: [
           { before:"receipt", after:"mail", note:"処方せん→手紙（順序ルール）" },
-          { before:"bread", after:"flower", note:"パン→お花（別の順序ルール）" }
+          { before:"bread", after:"flower", note:"パン→お花（順序ルール）" }
         ],
         checkLimit: 1
       }
     }
   };
 
-  // ========= State & Logging =========
+  // ========= State =========
   const state = {
+    configured: false,         // ★バグ修正：設定済みフラグ
     running:false,
     difficultyKey:"normal",
     ageBand:"65-74",
@@ -625,39 +578,32 @@
     currentNode: "home",
     visitedCounts: {},
 
-    inv: [], // {itemId, name, price, emo, nodeId, t}
+    inv: [],
     tasks: [],
     rules: null,
 
-    // counters
     violations: 0,
     detourBuys: 0,
     unnecessaryVisits: 0,
     checklistViews: 0,
-    // completion
+
     doneTaskIds: new Set(),
 
-    // logs
-    log: {
-      meta: {},
-      events: [],
-      summary: {}
-    }
+    log: { meta:{}, events:[], summary:{} }
   };
 
   function logEvent(type, payload={}){
     state.log.events.push({
-      t_ms: Math.round(nowMs() - state.startPerf),
+      t_ms: state.startPerf ? Math.round(nowMs() - state.startPerf) : 0,
       type,
       payload
     });
   }
 
-  // ========= UI / Modal =========
+  // ========= Modal =========
   const overlay = $("#overlay");
   const modalTitle = $("#modalTitle");
   const modalBody = $("#modalBody");
-
   function showModal(title, html){
     modalTitle.textContent = title;
     modalBody.innerHTML = html;
@@ -667,7 +613,7 @@
   $("#closeModal").addEventListener("click", closeModal);
   overlay.addEventListener("click", (e)=>{ if(e.target===overlay) closeModal(); });
 
-  // ========= Build Map Nodes =========
+  // ========= Map =========
   const mapEl = $("#map");
   function nodePosToPx(n){
     const r = mapEl.getBoundingClientRect();
@@ -678,19 +624,17 @@
   }
 
   function renderNodes(){
-    // remove existing nodes
     $$(".node", mapEl).forEach(n=>n.remove());
 
-    // compute travel cost (minutes) from current to each node
     const cur = NODES.find(n=>n.id===state.currentNode);
     const curPos = nodePosToPx(cur);
+
     for(const n of NODES){
       const pos = nodePosToPx(n);
       const dx = (pos.x-curPos.x), dy=(pos.y-curPos.y);
       const dist = Math.sqrt(dx*dx+dy*dy);
-      // convert to "steps" (rough): 120px ~= 1 step
       const steps = Math.max(1, Math.round(dist / 120));
-      const secCost = steps * 12; // 12秒/step（短時間で終わるように）
+      const secCost = steps * 12;
       const minCost = Math.ceil(secCost/60);
 
       const div = document.createElement("div");
@@ -701,8 +645,6 @@
       const vCount = state.visitedCounts[n.id] || 0;
       if(n.id===state.currentNode) div.classList.add("here");
       if(vCount>0 && n.id!==state.currentNode) div.classList.add("revisit");
-
-      // lock if running false
       if(!state.running) div.classList.add("locked");
 
       div.innerHTML = `
@@ -713,11 +655,8 @@
       `;
 
       div.addEventListener("click", ()=>{
-        if(!state.running){ toast("スタートを押してね"); return; }
-        if(n.id===state.currentNode){
-          openShop(n.id);
-          return;
-        }
+        if(!state.running){ toast("まずはスタートを押してね"); return; }
+        if(n.id===state.currentNode){ openShop(n.id); return; }
         moveTo(n.id);
       });
 
@@ -726,6 +665,12 @@
   }
 
   // ========= Tasks =========
+  function taskHintText(t){
+    const node = NODES.find(n=>n.id===t.node);
+    const item = node.items.find(x=>x.id===t.item);
+    const p = (item && item.price>0) ? `（${item.price}円）` : "";
+    return `場所：${node.emo} ${node.name}  ${p}`;
+  }
   function renderTasks(){
     const host = $("#tasks");
     host.innerHTML = "";
@@ -743,12 +688,6 @@
       host.appendChild(box);
     }
   }
-  function taskHintText(t){
-    const node = NODES.find(n=>n.id===t.node);
-    const item = node.items.find(x=>x.id===t.item);
-    const p = (item && item.price>0) ? `（${item.price}円）` : "";
-    return `場所：${node.emo} ${node.name}  ${p}`;
-  }
 
   // ========= Inventory =========
   function renderInv(){
@@ -758,7 +697,7 @@
     if(state.inv.length===0){
       const d=document.createElement("div");
       d.className="chip";
-      d.innerHTML = `（まだ何もないよ）`;
+      d.textContent = "（まだ何もないよ）";
       host.appendChild(d);
       return;
     }
@@ -787,11 +726,21 @@
     }
   }
 
-  // ========= Planning memo (for planning / externalization) =========
+  // ========= Labels =========
+  function labelOfItem(itemId){
+    for(const n of NODES){
+      const it = (n.items||[]).find(x=>x.id===itemId);
+      if(it) return it.name;
+    }
+    return itemId;
+  }
+  function hasItem(itemId){ return state.inv.some(x=>x.itemId===itemId); }
+
+  // ========= Planning memo =========
   function showPlan(){
     const html = `
       <p>ここは「計画を立てる」ためのメモです（自由記述）。<br>
-      ※入力内容はログに保存できます（MCIスクリーニングでは“外部化”の有無も参考になります）。</p>
+      ※入力内容はログに保存できます（外部化の有無も参考）。</p>
       <div class="box">
         <textarea id="planText" style="width:100%; min-height:140px; border:none; border-radius:16px; padding:10px; font:inherit; box-shadow: inset 0 0 0 2px rgba(229,231,235,.95);"></textarea>
       </div>
@@ -813,11 +762,10 @@
     logEvent("plan_open", {});
   }
 
-  // ========= Shop interaction =========
+  // ========= Shop =========
   function openShop(nodeId){
     const node = NODES.find(n=>n.id===nodeId);
 
-    // “不要訪問”のカウント（必須タスク関連以外）
     if(nodeId!=="home"){
       const requiredNodes = new Set(state.tasks.map(t=>t.node));
       if(!requiredNodes.has(nodeId)){
@@ -826,7 +774,6 @@
       }
     }
 
-    // Special: library checklist view
     if(nodeId==="library"){
       state.checklistViews++;
       logEvent("checklist_view", { count: state.checklistViews });
@@ -873,24 +820,17 @@
     $("#closeShop").onclick = closeModal;
   }
 
-  function hasItem(itemId){
-    return state.inv.some(x=>x.itemId===itemId);
-  }
-
   function doAction(nodeId, itemId){
     const node = NODES.find(n=>n.id===nodeId);
     const item = node.items.find(x=>x.id===itemId);
     if(!item){ toast("できない操作だよ"); return; }
 
-    // forbid item rule
     if(state.rules.forbidItems && state.rules.forbidItems.includes(itemId)){
       state.detourBuys++;
       addViolation("FORBIDDEN_PURCHASE", `買わない約束のものを買っちゃった（${item.name}）`);
     }
 
-    // money update (negative price = withdraw)
     const newMoney = state.money - item.price;
-    // budget cap violation (overspend)
     if(item.price>0 && newMoney < 0){
       addViolation("INSUFFICIENT_FUNDS", "お金が足りないのに買おうとした");
       beepError();
@@ -899,28 +839,23 @@
       return;
     }
 
-    // execute
     state.money = newMoney;
 
-    // record inventory for meaningful actions only
-    // (ATM withdraw is represented as item too)
     state.inv.push({
       itemId,
       name: item.name,
       price: item.price,
       emo: item.emo,
       nodeId,
-      t_ms: Math.round(nowMs() - state.startPerf)
+      t_ms: state.startPerf ? Math.round(nowMs() - state.startPerf) : 0
     });
     logEvent("action", { nodeId, itemId, moneyAfter: state.money });
 
-    // budget cap check (not “overspend”, but “cap”)
     const spent = state.log.meta.startMoney - state.money;
     if(state.rules.budgetCap!=null && spent > state.rules.budgetCap){
       addViolation("BUDGET_CAP_EXCEEDED", "予算上限を超えた");
     }
 
-    // order rules check will be evaluated after each action
     checkTaskCompletion();
     checkOrderRules(itemId);
 
@@ -934,28 +869,14 @@
 
   function checkOrderRules(lastItemId){
     if(!state.rules.requireOrder) return;
-    // Each rule: before item must occur prior to after item.
-    // If user completes "after" before "before", it is violation.
     for(const r of state.rules.requireOrder){
       if(r.after === lastItemId){
-        const beforeDone = hasItem(r.before) || isTaskDoneByItem(r.before);
+        const beforeDone = hasItem(r.before);
         if(!beforeDone){
           addViolation("SEQUENCE_ERROR", `順序ルール違反：先に「${labelOfItem(r.before)}」をしてね`);
         }
       }
     }
-  }
-
-  function isTaskDoneByItem(itemId){
-    // Some tasks are "do" with item ids; if in inventory -> done.
-    return hasItem(itemId);
-  }
-  function labelOfItem(itemId){
-    for(const n of NODES){
-      const it = (n.items||[]).find(x=>x.id===itemId);
-      if(it) return it.name;
-    }
-    return itemId;
   }
 
   function checkTaskCompletion(){
@@ -974,15 +895,12 @@
   // ========= Movement / Efficiency =========
   function distBetween(aId, bId){
     const a=NODES.find(n=>n.id===aId), b=NODES.find(n=>n.id===bId);
-    // Use coordinate distance in [0..100] space
     const dx = a.x-b.x, dy=a.y-b.y;
     return Math.sqrt(dx*dx+dy*dy);
   }
-
   function moveCostSec(aId,bId){
-    // translate distance to seconds
     const d = distBetween(aId,bId);
-    const steps = Math.max(1, Math.round(d / 10)); // 10 coord ~= 1 step
+    const steps = Math.max(1, Math.round(d / 10));
     return steps * 12;
   }
 
@@ -994,16 +912,13 @@
     }
 
     const cost = moveCostSec(state.currentNode, nodeId);
-    const minCost = Math.ceil(cost/60);
 
-    // revisit rule
     const nextCount = (state.visitedCounts[nodeId]||0) + 1;
     const maxRev = state.rules.maxRevisitSameShop;
     if(maxRev!=null && nextCount > maxRev){
       addViolation("REVISIT_RULE", `同じ場所に戻りすぎた（${NODES.find(n=>n.id===nodeId).name}）`);
     }
 
-    // apply
     state.timeLeftSec = Math.max(0, state.timeLeftSec - cost);
     state.dist += round1(distBetween(state.currentNode, nodeId));
     state.currentNode = nodeId;
@@ -1013,34 +928,15 @@
     renderHUD();
     renderNodes();
 
-    // auto-open shop on arrival
     openShop(nodeId);
-    // if time ended
+
     if(state.timeLeftSec<=0){
       endGame(false, "時間切れ…！でもよくがんばったね。");
     }
   }
 
-  // Compute “near-optimal” path baseline:
-  // required nodes (unique) + start home; return to home NOT required for MET-like, so we don’t force return.
-  function computeBaseline(){
-    const requiredNodes = Array.from(new Set(state.tasks.map(t=>t.node)));
-    const start = "home";
-    // small brute force TSP over required nodes
-    const perms = permute(requiredNodes);
-    let best = Infinity;
-    for(const p of perms){
-      let d = 0;
-      let cur = start;
-      for(const nId of p){ d += distBetween(cur, nId); cur = nId; }
-      // optional: end anywhere (no return)
-      if(d < best) best = d;
-    }
-    return { requiredNodes, bestDist: best };
-  }
-
+  // ========= Baseline shortest path =========
   function permute(arr){
-    // iterative Heap's algorithm for small n
     const a = arr.slice();
     const c = new Array(a.length).fill(0);
     const out = [a.slice()];
@@ -1054,12 +950,25 @@
       } else {
         c[i] = 0; i++;
       }
-      if(out.length > 60000) break; // safety
+      if(out.length > 60000) break;
     }
     return out;
   }
+  function computeBaseline(){
+    const requiredNodes = Array.from(new Set(state.tasks.map(t=>t.node)));
+    const start = "home";
+    const perms = permute(requiredNodes);
+    let best = Infinity;
+    for(const p of perms){
+      let d = 0;
+      let cur = start;
+      for(const nId of p){ d += distBetween(cur, nId); cur = nId; }
+      if(d < best) best = d;
+    }
+    return { requiredNodes, bestDist: best };
+  }
 
-  // ========= Violations / Error taxonomy =========
+  // ========= Violations =========
   function addViolation(code, msg){
     state.violations++;
     logEvent("violation", { code, msg });
@@ -1068,123 +977,37 @@
     renderHUD();
   }
 
-  // ========= Start / End =========
-  function setupGame(dKey, ageBand){
-    const d = DIFFICULTIES[dKey];
-    state.difficultyKey = dKey;
-    state.ageBand = ageBand;
-
-    state.running = false;
-    state.startEpoch = Date.now();
-    state.startPerf = null;
-    state.planStartPerf = null;
-    state.firstMovePerf = null;
-
-    state.timeLimitMin = d.timeLimitMin;
-    state.timeLeftSec = d.timeLimitMin * 60;
-
-    state.money = d.startMoney;
-    state.budgetCap = d.rules.budgetCap ?? d.startMoney;
-
-    state.dist = 0;
-    state.currentNode = "home";
-    state.visitedCounts = { home: 1 };
-
-    state.inv = [];
-    state.tasks = d.tasks.map(x=>({...x}));
-    state.rules = JSON.parse(JSON.stringify(d.rules));
-
-    state.violations = 0;
-    state.detourBuys = 0;
-    state.unnecessaryVisits = 0;
-    state.checklistViews = 0;
-
-    state.doneTaskIds = new Set();
-
-    state.log = {
-      meta: {
-        version: "met-quest-web-1.0",
-        difficulty: dKey,
-        ageBand,
-        startEpoch: state.startEpoch,
-        timeLimitMin: d.timeLimitMin,
-        startMoney: d.startMoney,
-        rules: state.rules,
-        tasks: state.tasks
-      },
-      events: [],
-      summary: {}
-    };
-
-    $("#exportBtn").disabled = true;
-    $("#planBtn").disabled = true;
-    renderTasks();
-    renderInv();
-    renderHUD();
-    renderNodes();
-
-    toast("準備OK：まずはルールを読んで、スタートを押してね");
+  // ========= Scoring =========
+  function ageBandAdjustment(ageBand){
+    switch(ageBand){
+      case "50-64": return 0;
+      case "65-74": return +2;
+      case "75-84": return +4;
+      case "85+":   return +6;
+      default: return 0;
+    }
   }
-
-  function startGame(){
-    if(state.running) return;
-    state.running = true;
-    state.startPerf = nowMs();
-    state.planStartPerf = state.startPerf;
-
-    logEvent("start", { difficulty: state.difficultyKey, ageBand: state.ageBand });
-
-    // timer
-    if(state.timerId) clearInterval(state.timerId);
-    state.timerId = setInterval(tick, 1000);
-
-    $("#exportBtn").disabled = false;
-    $("#planBtn").disabled = false;
-
-    toast("スタート！まずは計画してから動こう（動き出しまでの時間も記録されるよ）");
-    renderNodes();
-  }
-
-  // ========= Scoring (0–100) =========
-  // This implementation provides a practical scoring function for screening use.
-  // It also outputs component metrics in summary.
   function computeScore(){
     const d = DIFFICULTIES[state.difficultyKey];
     const baseline = computeBaseline();
     const bestDist = baseline.bestDist;
     const actualDist = Math.max(0.1, state.dist);
 
-    // Task completion
-    const taskRate = state.doneTaskIds.size / state.tasks.length; // 0..1
-
-    // Violations
+    const taskRate = state.doneTaskIds.size / state.tasks.length;
     const viol = state.violations;
-
-    // Detours
     const detour = state.detourBuys + state.unnecessaryVisits;
-
-    // Efficiency ratio
-    const effRatio = actualDist / Math.max(0.1, bestDist); // >=1
-    // Map to 0..1 (1=best)
+    const effRatio = actualDist / Math.max(0.1, bestDist);
     const effScore01 = clamp(1.0 - (effRatio - 1.0) * 0.55, 0, 1);
 
-    // Planning latency: seconds until first move (if never moved, use full duration)
     const planLatSec = state.firstMovePerf ? ((state.firstMovePerf - state.planStartPerf)/1000) : (d.timeLimitMin*60);
-    // Sweet spot: some planning is OK; too long may indicate difficulty.
-    // Map: <=8s => 1.0, 8-35s linearly down to 0.3, >35s down to 0.0
     let planScore01 = 1.0;
     if(planLatSec <= 8) planScore01 = 1.0;
     else if(planLatSec <= 35) planScore01 = clamp(1.0 - (planLatSec-8)/(35-8)*0.7, 0, 1);
     else planScore01 = clamp(0.3 - (planLatSec-35)/35*0.3, 0, 1);
 
-    // Time remaining fraction
     const timeRem01 = clamp(state.timeLeftSec / (d.timeLimitMin*60), 0, 1);
-
-    // Checklist overuse penalty: (screening) frequent “re-checking” can reflect goal maintenance issues
     const checkOver = (state.rules.checkLimit!=null) ? Math.max(0, state.checklistViews - state.rules.checkLimit) : 0;
 
-    // Weighted composite (0..100)
-    // For MCI screening: emphasize task completion, rule compliance, and efficiency.
     let score =
       40 * taskRate +
       22 * effScore01 +
@@ -1193,18 +1016,16 @@
       6  * timeRem01 +
       4  * clamp(1 - detour*0.22, 0, 1);
 
-    // penalties
     score -= checkOver * 2.5;
     score = clamp(score, 0, 100);
 
-    // Optional age-band normalization (simple):
-    // We compute an age-adjusted score by shifting expected mean slightly.
-    // (In real deployment, replace with normative μ/σ by age group from your collected dataset.)
     const ageAdjust = ageBandAdjustment(state.ageBand);
     const ageAdjusted = clamp(score + ageAdjust, 0, 100);
 
-    const comp = {
-      taskRate, viol, detour,
+    return {
+      taskRate,
+      viol,
+      detour,
       effRatio: round1(effRatio),
       planLatencySec: Math.round(planLatSec),
       timeRemainingSec: Math.round(state.timeLeftSec),
@@ -1215,20 +1036,17 @@
       ageAdjustedScore: Math.round(ageAdjusted),
       ageAdjustPoints: ageAdjust
     };
-    return comp;
   }
 
-  function ageBandAdjustment(ageBand){
-    // Placeholder idea (NOT normative):
-    // slightly relax expectations for older band to reduce false positives.
-    // Replace with empirically derived norms.
-    switch(ageBand){
-      case "50-64": return 0;
-      case "65-74": return +2;
-      case "75-84": return +4;
-      case "85+":   return +6;
-      default: return 0;
+  function summarizeErrors(events){
+    const out = {};
+    for(const e of events){
+      if(e.type==="violation"){
+        const c = e.payload.code || "UNKNOWN";
+        out[c] = (out[c]||0) + 1;
+      }
     }
+    return out;
   }
 
   // ========= Confetti =========
@@ -1283,7 +1101,6 @@
     };
     tick();
   }
-
   function stopConfetti(){
     cancelAnimationFrame(confAnim);
     confAnim=null;
@@ -1312,7 +1129,6 @@
     renderHUD();
     renderNodes();
 
-    // show win overlay (even if time-out, show score)
     $("#winText").textContent = msg;
     $("#scoreBig").textContent = `${comp.ageAdjustedScore}`;
     $("#m_task").textContent = `${Math.round(comp.taskRate*100)}%`;
@@ -1329,18 +1145,7 @@
     toast("結果が出ました（JSONエクスポート可）");
   }
 
-  function summarizeErrors(events){
-    const out = {};
-    for(const e of events){
-      if(e.type==="violation"){
-        const c = e.payload.code || "UNKNOWN";
-        out[c] = (out[c]||0) + 1;
-      }
-    }
-    return out;
-  }
-
-  // ========= How-to modal =========
+  // ========= How-to =========
   function showHow(){
     const d = DIFFICULTIES[state.difficultyKey];
     const rules = state.rules || d.rules;
@@ -1404,6 +1209,87 @@
     toast("JSONを保存しました");
   }
 
+  // ========= Setup / Start =========
+  function setupGame(dKey, ageBand){
+    const d = DIFFICULTIES[dKey];
+    state.difficultyKey = dKey;
+    state.ageBand = ageBand;
+
+    state.running = false;
+    state.startEpoch = Date.now();
+    state.startPerf = null;
+    state.planStartPerf = null;
+    state.firstMovePerf = null;
+
+    state.timeLimitMin = d.timeLimitMin;
+    state.timeLeftSec = d.timeLimitMin * 60;
+
+    state.money = d.startMoney;
+    state.budgetCap = d.rules.budgetCap ?? d.startMoney;
+
+    state.dist = 0;
+    state.currentNode = "home";
+    state.visitedCounts = { home: 1 };
+
+    state.inv = [];
+    state.tasks = d.tasks.map(x=>({...x}));
+    state.rules = JSON.parse(JSON.stringify(d.rules));
+
+    state.violations = 0;
+    state.detourBuys = 0;
+    state.unnecessaryVisits = 0;
+    state.checklistViews = 0;
+
+    state.doneTaskIds = new Set();
+
+    state.log = {
+      meta: {
+        version: "met-quest-web-1.0",
+        difficulty: dKey,
+        ageBand,
+        startEpoch: state.startEpoch,
+        timeLimitMin: d.timeLimitMin,
+        startMoney: d.startMoney,
+        rules: state.rules,
+        tasks: state.tasks
+      },
+      events: [],
+      summary: {}
+    };
+
+    if(state.timerId) clearInterval(state.timerId);
+    state.timerId = null;
+
+    $("#exportBtn").disabled = true;
+    $("#planBtn").disabled = true;
+
+    state.configured = true;   // ★設定済みにする（バグ修正）
+
+    renderTasks();
+    renderInv();
+    renderHUD();
+    renderNodes();
+    toast("準備OK：スタートを押して開始できます");
+  }
+
+  function startGame(){
+    if(state.running) return;
+    state.running = true;
+    state.startPerf = nowMs();
+    state.planStartPerf = state.startPerf;
+
+    logEvent("start", { difficulty: state.difficultyKey, ageBand: state.ageBand });
+
+    if(state.timerId) clearInterval(state.timerId);
+    state.timerId = setInterval(tick, 1000);
+
+    $("#exportBtn").disabled = false;
+    $("#planBtn").disabled = false;
+
+    toast("スタート！まずは計画してから動こう（初動潜時も記録）");
+    renderNodes();
+  }
+
   // ========= Start config modal =========
   function showStartConfig(){
     const html = `
@@ -1428,7 +1314,7 @@
         </div>
       </div>
       <div class="row2" style="margin-top:10px;">
-        <button class="primary" id="cfgOk">この設定で準備</button>
+        <button class="primary" id="cfgOk">この設定で開始</button>
         <button class="ghost" id="cfgCancel">キャンセル</button>
       </div>
     `;
@@ -1438,18 +1324,19 @@
     $("#cfgOk").onclick = ()=>{
       setupGame($("#diffSel").value, $("#ageSel").value);
       closeModal();
+      startGame(); // ★設定後に自動開始（迷い防止）
     };
     $("#cfgCancel").onclick = closeModal;
   }
 
   // ========= Buttons =========
-  $("#howBtn").addEventListener("click", ()=>{ if(state.startPerf) showHow(); else showHow(); });
+  $("#howBtn").addEventListener("click", showHow);
   $("#planBtn").addEventListener("click", showPlan);
   $("#exportBtn").addEventListener("click", exportJSON);
 
+  // ★バグ修正：startPerfではなくconfiguredで判定
   $("#startBtn").addEventListener("click", ()=>{
-    if(!state.startPerf){
-      // not configured -> show config first (then user taps start again)
+    if(!state.configured){
       showStartConfig();
       return;
     }
@@ -1468,8 +1355,9 @@
     stopConfetti();
   });
 
-  // initial (show config suggestion)
+  // ========= Initial =========
   setupGame("normal","65-74");
+  // 最初は“設定画面→自動開始”の導線にする
   showStartConfig();
 })();
 </script>
